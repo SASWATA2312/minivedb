@@ -1,0 +1,42 @@
+{
+  "all-MiniLM-L6-v2/tokenizer.json": {
+    "url": "https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2/resolve/1110a243fdf4706b3f48f1d95db1a4f5529b4d41/tokenizer.json",
+    "sha256": "be50c3628f2bf5bb5e3a7f17b1f74611b2561a3a27eeab05e5aa30f411572037",
+    "size": 466247
+  },
+  "all-MiniLM-L6-v2/onnx/model_quint8_avx2.onnx": {
+    "url": "https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2/resolve/1110a243fdf4706b3f48f1d95db1a4f5529b4d41/onnx/model_quint8_avx2.onnx",
+    "sha256": "b941bf19f1f1283680f449fa6a7336bb5600bdcd5f84d10ddc5cd72218a0fd21",
+    "size": 23046789
+  },
+  "tinyroberta-squad2/tokenizer.json": {
+    "url": "https://huggingface.co/onnx-community/tinyroberta-squad2-ONNX/resolve/7c9f69b7e6228375169a4553bcfa6639152e3a69/tokenizer.json",
+    "sha256": "7b62d797c95d1563d3467f48daad0eca3e150f2d587e7e687b557c9ef1b25473",
+    "size": 3558647
+  },
+  "tinyroberta-squad2/onnx/model_quantized.onnx": {
+    "url": "https://huggingface.co/onnx-community/tinyroberta-squad2-ONNX/resolve/7c9f69b7e6228375169a4553bcfa6639152e3a69/onnx/model_quantized.onnx",
+    "sha256": "4db70e7a019e32bf652fb9d30a5c24d18b6949fae2f1dd00d9fe6d43052b77cd",
+    "size": 82141214
+  },
+  "SmolVLM-256M-Instruct/tokenizer.json": {
+    "url": "https://huggingface.co/HuggingFaceTB/SmolVLM-256M-Instruct/resolve/d039ab0d4b9311b617e8ffec1d06c8464364aeb3/tokenizer.json",
+    "sha256": "5ece781dc8d2b2f3e2f289ca0ae50b17cfc27dd27bfe7971bb8241e0b964331a",
+    "size": 3548256
+  },
+  "SmolVLM-256M-Instruct/onnx/decoder_model_merged_q4.onnx": {
+    "url": "https://huggingface.co/HuggingFaceTB/SmolVLM-256M-Instruct/resolve/d039ab0d4b9311b617e8ffec1d06c8464364aeb3/onnx/decoder_model_merged_q4.onnx",
+    "sha256": "e3fd81130e30715580cf148398e48e2925b6219bff75e17d2a77add35a363f65",
+    "size": 86562901
+  },
+  "SmolVLM-256M-Instruct/onnx/embed_tokens_int8.onnx": {
+    "url": "https://huggingface.co/HuggingFaceTB/SmolVLM-256M-Instruct/resolve/d039ab0d4b9311b617e8ffec1d06c8464364aeb3/onnx/embed_tokens_int8.onnx",
+    "sha256": "4b919b829fe2bf225e42431230c56891116f0149e5170e36c99bcc0cfae0d2ef",
+    "size": 28385824
+  },
+  "SmolVLM-256M-Instruct/onnx/vision_encoder_q4.onnx": {
+    "url": "https://huggingface.co/HuggingFaceTB/SmolVLM-256M-Instruct/resolve/d039ab0d4b9311b617e8ffec1d06c8464364aeb3/onnx/vision_encoder_q4.onnx",
+    "sha256": "95814e6629ec465e7cf98a44edcee67abc06d41faa0d1acc410cf8a956cab488",
+    "size": 63784987
+  }
+}

@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6f4ed">
+  <title>MiniVecDB · Vector playground</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='playground.css') }}">
+  <script src="{{ url_for('static', filename='passage-map.js') }}" defer></script>
+  <script src="{{ url_for('static', filename='playground.js') }}" defer></script>
+</head>
+<body data-hosted="{{ 'yes' if hosted else 'no' }}" data-file-limit-mb="{{ file_limit_mb }}">
+<header><div class="bar">
+  <a class="brand" href="#workspace"><i class="mark" aria-hidden="true"></i>MiniVecDB</a>
+  <span class="bar-label">Vector playground</span>
+</div></header>
+<main id="workspace">
+  <div class="intro"><h1>Ask your <em>files.</em></h1>
+    <p>Bring a PDF or an image. Ask a question, then follow the search back to its source.</p>
+  </div>
+  <div class="workbench">
+    <section aria-labelledby="source-heading" class="source-panel">
+      <h2 id="source-heading">Source file</h2>
+      <input class="sr" type="file" id="file" accept="application/pdf,.pdf,image/*,.tif,.tiff">
+      <label id="drop" for="file">
+        <span class="paper" aria-hidden="true"><i></i></span><img id="preview" alt="" hidden>
+        <span class="file-copy"><strong id="filename">Choose a file</strong>
+        <span id="filehint">or drop it here · PDF or image · {{ file_limit_mb }} MB max</span></span>
+        <span class="upload-arrow" aria-hidden="true">↑</span>
+      </label>
+      <div class="source-foot"><button type="button" class="link" id="sample">Try the sample PDF</button><span id="file-status" role="status"></span></div>
+    </section>
+    <section aria-labelledby="question-heading" class="question-panel">
+      <h2 id="question-heading"><label for="question">Your question</label></h2>
+      <form id="ask">
+        <textarea id="question" rows="2" required maxlength="800" placeholder="What would you like to know?"></textarea>
+        <div class="actions"><label class="k-label">Matches (k) <select id="k"><option>1</option><option selected>2</option><option>3</option><option>4</option><option>5</option></select></label>
+          <button class="primary" id="run" disabled>Ask question <span aria-hidden="true">↗</span></button></div>
+      </form>
+    </section>
+  </div>
+  <p id="status" role="status">Choose a source to start.</p>
+  <section id="response" hidden aria-labelledby="answerTitle" class="answer-block">
+    <div class="answer-head"><h2 id="answerTitle">Answer</h2><span id="answerMethod"></span></div>
+    <p id="asked"></p><div id="answer"></div>
+  </section>
+  <section id="explorer" hidden aria-labelledby="vector-heading">
+    <div class="map-heading"><div><h2 id="vector-heading">Vector playground</h2><p id="map-description"></p></div><span id="map-count"></span></div>
+    <div class="modes" id="modes" aria-label="Search algorithms"></div>
+    <p class="map-note" id="recall"></p>
+    <p class="map-note" id="benchmark-note">Sample benchmark pending.</p>
+    <div class="explore-grid">
+      <div class="plot">
+        <div class="plot-head">
+          <span>Passage map · 3D</span>
+          <div class="plot-controls" aria-label="Map controls">
+            <button id="zoom-out" type="button" aria-label="Zoom out">−</button>
+            <button id="zoom-in" type="button" aria-label="Zoom in">+</button>
+            <button id="reset-view" type="button">Reset view</button>
+            <button id="replay" type="button" aria-label="Replay ranked match paths">↻ Replay</button>
+          </div>
+        </div>
+        <canvas id="map" tabindex="0" aria-label="3D passage map" aria-describedby="map-keys"></canvas>
+        <div class="legend"><span><i></i>Passage</span><span id="match-key"><i></i>Ranked match</span><span><i></i>Question</span></div>
+        <p class="map-keys" id="map-keys">Drag or use arrow keys to rotate. Use the passage selector to inspect points.</p>
+      </div>
+      <aside aria-label="Passage details">
+        <h3>Ranked passages</h3><div id="hits"></div>
+        <p class="map-note" id="ranking-note"></p>
+        <label for="chunk" class="inspector-label">Inspect a passage</label><select id="chunk"></select>
+        <p id="source"></p><p id="passage"></p>
+      </aside>
+    </div>
+  </section>
+</main>
+</body></html>

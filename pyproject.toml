@@ -1,0 +1,18 @@
+[project]
+name = "minivecdb"
+version = "0.1.0"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "numpy",
+    "onnxruntime",
+    "tokenizers",
+    "pypdf",
+    "Flask>=3.1,<4",
+    "Pillow",
+    "pypdfium2",
+    "rapidocr>=3.10,<4",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]

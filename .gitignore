@@ -1,0 +1,19 @@
+# Local Python environments and caches
+.venv*/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Local configuration and downloaded model assets
+.env
+.env.*
+!.env.example
+/models/
+
+# Benchmark reports and database snapshots
+/results/
+*.db
+*.db-shm
+*.db-wal
+

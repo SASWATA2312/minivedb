@@ -1,0 +1,33 @@
+
+from pathlib import Path
+from llama_cpp import Llama
+
+model_path = (
+    Path(__file__).resolve().parent
+    / "models"
+    / "local-llm"
+    / "SmolLM2-135M-Instruct-Q3_K_M.gguf"
+)
+
+if not model_path.exists():
+    raise FileNotFoundError(f"Model not found: {model_path}")
+
+llm = Llama(
+    model_path=str(model_path),
+    n_ctx=1024,
+    n_threads=2,
+    verbose=False,
+)
+
+result = llm.create_chat_completion(
+    messages=[
+        {
+            "role": "user",
+            "content": "Explain overfitting in two short sentences.",
+        }
+    ],
+    max_tokens=80,
+    temperature=0.2,
+)
+
+print(result["choices"][0]["message"]["content"])

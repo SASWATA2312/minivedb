@@ -1,0 +1,58 @@
+
+from minivedb.rag import MiniVecDBRAG
+
+
+def main():
+    rag = MiniVecDBRAG()
+
+    questions = [
+        "What is overfitting?",
+        "What is underfitting?",
+        "How does overfitting affect unseen data?",
+    ]
+
+    for question in questions:
+        print("\n" + "=" * 60)
+        print("QUESTION:", question)
+
+        results = rag.retrieve(question)
+
+        for index, result in enumerate(results, start=1):
+            metadata = result.get("metadata", {})
+            print(f"\nPassage {index}")
+            print("Source:", metadata.get("source", "Unknown"))
+            print("Page:", metadata.get("page", "?"))
+            print("Text:", metadata.get("text", "")[:400])
+
+
+if __name__ == "__main__":
+    main()
+
+from minivedb.rag import MiniVecDBRAG
+
+
+def main():
+    rag = MiniVecDBRAG()
+
+    questions = [
+        "What is overfitting?",
+        "What is underfitting?",
+        "How does overfitting affect unseen data?",
+    ]
+
+    for question in questions:
+        print("\n" + "=" * 60)
+        print("QUESTION:", question)
+
+        results = rag.retrieve(question)
+
+        for index, result in enumerate(results, start=1):
+            metadata = result.get("metadata", {})
+            print(f"\nPassage {index}")
+            print("Source:", metadata.get("source", "Unknown"))
+            print("Page:", metadata.get("page", "?"))
+            print("Text:", metadata.get("text", "")[:400])
+
+
+if __name__ == "__main__":
+    main()

@@ -1,0 +1,190 @@
+
+from typing import Any
+import math
+
+
+class VectorStore:
+    """
+    MiniVecDB's initial in-memory vector storage engine.
+
+    Supports:
+    - Insert vectors
+    - Retrieve vectors by ID
+    - Update vectors
+    - Delete vectors
+    - Store metadata
+    - Validate vector dimensions and values
+    """
+
+    def __init__(self, dimension: int):
+        if not isinstance(dimension, int) or isinstance(dimension, bool) or dimension <= 0:
+            raise ValueError("Dimension must be a positive integer.")
+
+        self.dimension = dimension
+        self._vectors: dict[str, list[float]] = {}
+        self._metadata: dict[str, dict[str, Any]] = {}
+
+    def _validate_vector(self, vector: list[float]) -> list[float]:
+        if not isinstance(vector, (list, tuple)):
+            raise TypeError("Vector must be a list or tuple of numbers.")
+
+        if len(vector) != self.dimension:
+            raise ValueError(
+                f"Expected {self.dimension} dimensions, got {len(vector)}."
+            )
+
+        validated = []
+
+        for value in vector:
+            if isinstance(value, bool) or not isinstance(value, (int, float)):
+                raise TypeError("Vector values must be numeric.")
+
+            value = float(value)
+
+            if not math.isfinite(value):
+                raise ValueError("Vector values must be finite numbers.")
+
+            validated.append(value)
+
+        return validated
+
+    def add(
+        self,
+        vector_id: str,
+        vector: list[float],
+        metadata: dict[str, Any] | None = None,
+    ) -> None:
+        """Insert a new vector with a unique ID and optional metadata."""
+
+        if not isinstance(vector_id, str) or not vector_id.strip():
+            raise ValueError("Vector ID must be a non-empty string.")
+
+        if vector_id in self._vectors:
+            raise ValueError(f"Vector ID '{vector_id}' already exists.")
+
+        if metadata is not None and not isinstance(metadata, dict):
+            raise TypeError("Metadata must be a dictionary.")
+
+        validated_vector = self._validate_vector(vector)
+
+        self._vectors[vector_id] = validated_vector
+        self._metadata[vector_id] = dict(metadata) if metadata is not None else {}
+
+    def get(self, vector_id: str) -> dict[str, Any] | None:
+        """Retrieve a vector and its metadata by ID."""
+
+        if vector_id not in self._vectors:
+            return None
+
+        return {
+            "id": vector_id,
+            "vector": self._vectors[vector_id].copy(),
+            "metadata": self._metadata[vector_id].copy(),
+        }
+
+    def update(
+        self,
+        vector_id: str,
+        vector: list[float] | None = None,
+        metadata: dict[str, Any] | None = None,
+    ) -> bool:
+        """Update an existing vector and/or its metadata."""
+
+        if vector_id not in self._vectors:
+            return False
+
+        validated_vector = (
+            self._validate_vector(vector) if vector is not None else None
+        )
+
+        if metadata is not None and not isinstance(metadata, dict):
+            raise TypeError("Metadata must be a dictionary.")
+
+        if validated_vector is not None:
+            self._vectors[vector_id] = validated_vector
+
+        if metadata is not None:
+            self._metadata[vector_id] = dict(metadata)
+
+        return True
+
+    def delete(self, vector_id: str) -> bool:
+        """Delete a vector and its metadata."""
+
+        if vector_id not in self._vectors:
+            return False
+
+        del self._vectors[vector_id]
+        del self._metadata[vector_id]
+        return True
+
+    def count(self) -> int:
+        """Return the number of stored vectors."""
+        return len(self._vectors)
+
+    def get_metadata(self, vector_id: str) -> dict[str, Any] | None:
+        """Retrieve metadata by vector ID."""
+
+        metadata = self._metadata.get(vector_id)
+
+        return metadata.copy() if metadata is not None else None
+
+    def cosine_similarity(
+        self,
+        vector_a: list[float],
+        vector_b: list[float],
+    ) -> float:
+        """Calculate cosine similarity between two vectors."""
+
+        a = self._validate_vector(vector_a)
+        b = self._validate_vector(vector_b)
+
+        dot_product = sum(x * y for x, y in zip(a, b))
+        magnitude_a = math.sqrt(sum(x * x for x in a))
+        magnitude_b = math.sqrt(sum(y * y for y in b))
+
+        if magnitude_a == 0 or magnitude_b == 0:
+            return 0.0
+
+        return dot_product / (magnitude_a * magnitude_b)
+    
+    
+    def search(
+        self,
+        query_vector: list[float],
+        k: int = 3,
+        filters: dict[str, Any] | None = None,
+    ) -> list[dict[str, Any]]:
+        """Return the top-k most similar vectors, optionally filtered by metadata."""
+
+        query = self._validate_vector(query_vector)
+
+        if not isinstance(k, int) or isinstance(k, bool) or k <= 0:
+            raise ValueError("k must be a positive integer.")
+
+        if filters is not None and not isinstance(filters, dict):
+            raise TypeError("Filters must be a dictionary.")
+
+        results = []
+
+        for vector_id, stored_vector in self._vectors.items():
+            metadata = self._metadata[vector_id]
+
+            # Skip records that do not match every requested filter.
+            if filters is not None and any(
+                metadata.get(key) != value
+                for key, value in filters.items()
+            ):
+                continue
+
+            score = self.cosine_similarity(query, stored_vector)
+
+            results.append({
+                "id": vector_id,
+                "score": score,
+                "metadata": metadata.copy(),
+            })
+
+        results.sort(key=lambda item: item["score"], reverse=True)
+
+        return results[:k]
